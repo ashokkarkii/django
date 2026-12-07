@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bio Data</h1>
+    {% comment %}This is multiline comment {% endcomment %}
+
+    <h4>Name={{ name }}</h4>
+    <h4>Age= {{ age }}</h4>
+
+    {% comment %}List Access {% endcomment %}
+    <p>Skill= {{ skill.0 }}</p>
+    <p>skills={{ skill }}</p>
+
+    {% comment %}Object Access {% endcomment %}
+    <p>User Name={{ user.username }}</p>
+    <p>User Age={{ user.age }}</p>
+
+
+    {% comment %} Access Dictionary {% endcomment %}
+    <p>Title={{ blog.title }}</p>
+    <p>content={{ blog.content|safe }}</p>
+    <p>created at={{ blog.createdat }}</p>
+
+    
+
+</body>
+</html>
