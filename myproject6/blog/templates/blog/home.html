@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1><b>Blog Page Filter</b></h1>
+    <p><b>Title:</b>{{ title|upper }}</p>
+    <p><b>Description:</b>{{ descriptions|capfirst }}</p>
+    <p>original price={{ number }}</p>
+
+    {% comment %}Number filter{% endcomment %}
+    <p>Price(+5)={{ number|add:5 }}</p> 
+
+    {% comment %}Division By{% endcomment %}
+    <p>{% if number|divisibleby:2 %}</p>
+    <p>{{ number }} is Even</p>
+    <p>{% else %}</p>
+    <p>{{ number }} is Odd</p>
+    {% endif %}
+
+    <p><b>first Tag:</b>{{ tags }}</p>
+
+    <p>Total tags:{{ tags|length }}</p>
+    <p>last tags:{{ tags|last }}</p>
+    <p>join tags:{{ tags|join:"," }}</p>
+    <p>slice tags:{{ tags|slice:":2" }}</p>
+    <p>date:{{ created_at|date:"Y-m-d" }}</p>
+    <p>date:{{ created_at|date:"D, d M Y" }}</p>
+
+
+
+
+
+  </body>
+</html>
