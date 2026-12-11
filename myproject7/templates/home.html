@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h2>Blog List</h2>
+    {% if blogs.0.is_featured %}
+    <h1>Featured Blog: {{ blogs.0.title }}</h1>
+    {% else %}
+    <h1>No Featured Blog: {{ blogs.0.title }}</h1>
+    {% endif %}
+
+    {% comment %}for loops{% endcomment %}
+    <ul>
+        {% for blog in blogs %}
+        <li>{{ forloop.counter }}. {{ blog.title }} - {{ blog.author }}</li>
+       
+        {% endfor %}
+    </ul>
+    
+    {% comment %} cycle{% endcomment %}
+    <hr>
+    <h2>Blogs in Table</h2>
+    <table border="1" cellspacing="0">
+        {% for blog in blogs %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ blog.title }}</td>
+            <td>{{ blog.author }}</td>
+        </tr>
+        {% endfor %}
+
+        
+    </table>
+
+
+    <h2>Autoscape Example</h2>
+        <p>default(safe Escaped): {{ html_code|safe }}</p>
+    
+</body>
+</html>
